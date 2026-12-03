@@ -28,18 +28,18 @@ It is independent of the other guides in this repo: don't copy rules across from
 1. Read `docs/00-principles.md` first, then the docs for what you are building.
 2. Use tokens (`var(--...)`) for every colour, font size, space, radius, shadow and
    duration. A literal value in app CSS is a bug unless the guide allows it.
-3. Prefer semantic tokens (`--color-accent`) over palette tokens (`--palette-terra-600`).
+3. Prefer semantic tokens (`--color-accent`) over palette tokens (`--palette-ink`).
    Only semantic tokens switch with the variant.
-   Terracotta words use `--color-accent-text`; the plain `--color-accent` is for fills.
+   Text on an ink fill uses `--color-on-accent`.
 4. If the guide is silent, ask the user, then record the answer here.
-5. Sand and ink carry the page; terracotta leads; indigo is the second voice.
-   Ochre and acacia appear in patterns and status only.
-6. One or two pattern bands per screen, at the edges (top of page, footer, top of a hero).
+5. Black and white only (decisions/0008, the user's). The only colour is in status glyphs.
+   Categories are told apart by fill (solid, outline, hatched, grey), never by colour.
+6. One pattern band per screen at an edge, plus at most a thin footer band.
    Never a pattern behind text.
-7. Crimson is only for danger, always with its glyph and words: it sits close to terracotta.
+7. Headings in the serif at regular weight; labels and buttons in small tracked capitals.
 8. Motifs (sun, acacia, ridge, diamond, calendar, cube) are decoration. Status glyphs are never decoration.
 9. Keep it respectful: geometric and abstract. No masks, shields, tribal lettering fonts,
    animal-print textures or safari clichés.
 
-Decision 0002 is the user's own. Everything else is proposed until the user confirms it, so
+Decisions 0002 and 0008 are the user's own. Everything else is proposed until the user confirms it, so
 follow it, but raise anything that seems wrong.

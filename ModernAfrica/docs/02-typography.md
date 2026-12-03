@@ -2,24 +2,26 @@
 
 Tokens: `--font-*`, `--text-*`, `--weight-*`, `--leading-*`, `--tracking-*`.
 
-## Typefaces *(Proposed, decisions/0004)*
+## Typefaces *(Proposed, decisions/0009)*
 
 | Token | Stack | Use |
 |---|---|---|
-| `--font-display` | Avenir Next, Segoe UI Variable Display, system | Headings, hero, big numbers |
+| `--font-display` | Bodoni 72, Didot, Bodoni MT, Iowan Old Style, Palatino Linotype, Georgia | Headings, hero, big numbers. Regular weight. |
 | `--font-body` | system-ui | Everything else |
-| `--font-mono` | ui-monospace | Codes and IDs only |
+| `--font-mono` | ui-monospace | Codes and links to copy |
 
-No webfonts. Never load fonts from another origin.
+No webfonts, and never fonts from another origin. The display face differs by device (Didot
+on Apple, Palatino on Windows); both are classic high-contrast serifs.
 
 ## Scale
 
-12 / 14 / 16 (body) / 20 / 26 / 36, plus a fluid hero `--text-3xl` (40 to 64px).
+12 / 14 / 16 (body) / 20 / 28 / 40, plus a fluid hero `--text-3xl` (44 to 80px).
 
 ## Rules *(Proposed)*
 
-- Headings bold, tight leading (1.1), slight negative tracking.
-- Eyebrows (`.eyebrow`): 12px, bold, uppercase, wide tracking, terracotta. One per card at most.
-- Body 16px at 1.55. Never below 14px for anything people need to read.
-- Numbers that line up (dates, counts) use `.num` (tabular figures).
-- Sentence case everywhere except eyebrows.
+- Headings in the serif at regular weight, tight leading. Never bold the serif.
+- Labels, eyebrows and buttons: 12px sans, medium weight, uppercase, tracked 0.18em
+  (`.eyebrow`, `.label`, `.btn`). Keep them to a few words.
+- Body 16px at 1.6. Nothing people need to read below 14px.
+- Dates and counts that line up use `.num` (tabular figures).
+- Sentence case for headings and text.

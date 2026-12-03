@@ -1,7 +1,7 @@
 # 0006. Geometric pattern bands
 
 Date: 2026-12-03
-Status: proposed
+Status: superseded by 0009
 
 ## Decision
 Decoration is a band: a strip of flat geometric pattern (triangles, blocks, lattice,

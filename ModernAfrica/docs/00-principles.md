@@ -4,36 +4,35 @@ The overall feel. When a specific rule is missing, decide by these.
 
 ## Direction
 
-Modern, clean, African (decisions/0002). Light by default, like sun on sandstone and plaster;
-dark for night in the bush (decisions/0003, proposed).
+Modern, clean, African (decisions/0002), in black and white (decisions/0008). Ink on white
+paper by default; paper on ink at night (decisions/0003, proposed).
 
 ## Feel *(Proposed)*
 
 | Quality | In practice |
 |---|---|
-| **Modern** | Flat opaque surfaces, a confident display type, crisp hairlines. No skeuomorphism. |
-| **Clean** | Lots of sand. One accent leads per card. Decoration stays at the edges. |
-| **Of the region** | Earth pigments (terracotta, ochre) and indigo; bold geometric bands outlined in ink. |
-| **Warm** | Ink is charcoal with umber in it, the field is sand, shadows are warm. Never pure black or white. |
-| **Grounded** | Simple shapes, steady motion, nothing bouncy or glossy. |
+| **Editorial** | A classic serif for headings, small tracked capitals for labels, lots of white space. Reads like a good travel journal, not an app. |
+| **Clean** | Black, white and greys only. Hairlines instead of boxes and shadows. One thing leads per screen. |
+| **Quietly African** | One thin geometric band at an edge, and line motifs (acacia, ridge, sun). Abstract, never costume. |
+| **Calm** | Slow fades, nothing bouncing. Square corners. |
 
 ## Do *(Proposed)*
 
-- Let sand and ink carry most of the page; lead with terracotta.
-- Frame a page with a pattern band at the top and, if you like, a thin one at the bottom.
-- Use indigo as the second voice, e.g. the second of two tiles.
-- Use the ink divider (a rule with a diamond) between major sections.
-- Keep text blocks on plain surfaces.
+- Let white space do the work. Give headings room above them.
+- Use the serif for headings and big numbers only; everything else is the sans.
+- Use one band per screen, at the top or bottom edge.
+- Primary action: solid ink button. Everything else: outline or quiet buttons.
+- Separate sections with a hairline, or with the alternate stone field (`--color-bg-alt`).
 
 ## Don't *(Proposed)*
 
-- No patterns behind text, and no more than two bands on a screen.
-- No masks, shields, spears, huts, animal print or "tribal" fonts. Abstract geometry only.
-- No red-gold-green flag palette.
-- No crimson except for danger, and never without its glyph and words.
-- No glass, blur or gradients on surfaces.
+- No brand colour. Colour only in small status glyphs.
+- No rounded "app" cards, drop shadows or gradients on surfaces.
+- No masks, shields, spears, huts, animal print or "tribal" fonts.
+- No patterns behind text, and never more than one band on a screen (plus a thin footer band).
+- Don't copy another company's logo, fonts or artwork. Take the feel only.
 
 ## Open questions
 
-- [ ] Light as the default, or dark? (decisions/0003)
-- [ ] Self-host a display face, or stay with system fonts? (decisions/0004)
+- [ ] Self-host a serif so headings look the same everywhere? (decisions/0009)
+- [ ] Photography: would a hero photo of the stand suit the dashboard?

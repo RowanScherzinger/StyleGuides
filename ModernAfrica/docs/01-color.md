@@ -1,82 +1,60 @@
 # Colour
 
-Tokens: `--palette-*` (raw) and `--color-*` (semantic) in `tokens/tokens.css`.
-Components use semantic tokens only: they are what switches between light and dark.
+Black and white (decisions/0008, accepted). Tokens: `--palette-*` (raw) and `--color-*`
+(semantic) in `tokens/tokens.css`. Components use semantic tokens only.
 
-## Palette *(Proposed, decisions/0005)*
+## Palette
 
-| Family | Key value | Use |
+| Family | Values | Use |
 |---|---|---|
-| Sand | `#f4ede1` | `--palette-sand-50` to `-600`: light field and surfaces, dark-variant text |
-| Ink | `#221c18` | `--palette-ink-900` to `-500`: light-variant text |
-| Night | `#15120f` | `--palette-night-950` to `-700`: dark field and surfaces |
-| Terracotta | `#a4472b` light / `#e07a52` dark | The identity: primary actions, links, eyebrows |
-| Indigo | `#2f4377` / `#a7b6e6` | Secondary voice, focus ring, info status |
-| Ochre | `#7a5208` ink, `#d9a23a` pattern / `#e7b955` dark | Pattern colour, warning status |
-| Acacia | `#3d6633` / `#a5cf8f`, `#5f8a4f` pattern | Pattern colour, OK status |
-| Crimson | `#a3173a` / `#ff8095` | Danger only |
+| Paper | `#ffffff` | Light field and surfaces |
+| Stone | `#f6f5f3` to `#85827d` | Alternate field, hover, hairlines, strong borders |
+| Ink | `#111111` to `#616161` | Light text and fills |
+| Night | `#0d0d0d` to `#2e2e2e` | Dark field, surfaces, borders |
+| Fog | `#f4f4f4` to `#767676` | Dark text and borders |
+| Red, green, amber | `#b3261e` / `#ff8a80`, `#2e6a3c` / `#8fd19e`, `#7a5600` / `#f0c35a` | Status glyphs only |
 
-Pairs are light-variant ink / dark-variant tone.
+## Roles
 
-## Roles *(Proposed)*
-
-| Colour | Role | Tokens |
-|---|---|---|
-| **Sand / night** | Field, surfaces, borders | `--color-bg`, `--color-surface`, `--color-sunken`, `--color-border*` |
-| **Ink / sand** | Text. Ink in light, sand in dark. | `--color-text*` |
-| **Terracotta** | Primary buttons, links, eyebrows, the tile accent bar. `--color-accent` for fills, `--color-accent-text` for words. | `--color-accent*` |
-| **Indigo** | Secondary buttons and tiles, focus ring, info | `--color-secondary*`, `--color-focus-ring` |
-| **Pattern set** | Bands only: terracotta, ochre, indigo, acacia on sand, ink rules. The same in both variants. | `--color-pattern-*` |
-| **Crimson** | Errors and destructive actions. Nothing else. | `--color-status-danger`, `--color-danger-soft` |
-
-**Text on fills.** On terracotta use `--color-on-accent`: sand in light (5.6:1), night in dark
-(6.3:1). On an ochre pattern block, ink (7.4:1); never sand.
-
-## Status
-
-| Status | Light | Dark | Glyph |
-|---|---|---|---|
-| OK | acacia ink | acacia-300 | ticked circle |
-| Warning | ochre ink | ochre-300 | triangle |
-| Danger | crimson-700 | crimson-300 | crossed octagon |
-| Info | indigo-700 | indigo-300 | circled i |
-| Idle | ink-500 | sand-600 | small dot |
+| Role | Tokens |
+|---|---|
+| Field and surfaces. `--color-bg-alt` for a full-width section that needs setting apart. | `--color-bg`, `--color-bg-alt`, `--color-surface`, `--color-sunken`, `--color-hover` |
+| Lines. Hairlines in `--color-border`; bold rules (tile tops, dividers, table heads) in `--color-rule`. | `--color-border*`, `--color-rule` |
+| Text | `--color-text`, `--color-text-muted`, `--color-text-dim` |
+| The accent is the ink: primary buttons, selection, focus. Text on it is `--color-on-accent`. | `--color-accent*`, `--color-on-accent`, `--color-focus-ring` |
+| Pattern bands: ink, ground, mid grey | `--color-pattern-*` |
+| Status, always with a glyph and words | `--color-status-*` |
 
 ## Measured contrast
 
-From `python tools/contrast.py` (WCAG 2 ratios; 4.5 for body text, 3 for large text and icons).
+From `python tools/contrast.py` (WCAG 2; 4.5 for body text, 3 for large text, icons and borders).
 
 **Light**
 
-| Text | bg | surface | sunken | accent-soft | danger-soft |
+| | paper | stone-50 | stone-100 | accent-soft | danger-soft |
 |---|---|---|---|---|---|
-| text ink-900 | 14.47 | 15.88 | 12.99 | 13.42 | 13.41 |
-| muted ink-700 | 8.37 | 9.19 | 7.52 | 7.76 | 7.76 |
-| dim ink-600 | 5.75 | 6.31 | 5.16 | 5.33 | 5.33 |
-| accent-text terra-700 | 6.72 | 7.37 | 6.03 | 6.23 | 6.23 |
-| terra-600 fill | 5.13 | 5.64 | 4.61 | 4.76 | 4.76 |
-| indigo-700 | 8.24 | 9.05 | 7.40 | 7.64 | 7.64 |
-| ok acacia ink | 5.74 | 6.30 | 5.15 | 5.32 | 5.32 |
-| warning ochre ink | 5.94 | 6.52 | 5.33 | 5.51 | 5.51 |
-| danger crimson | 6.58 | 7.23 | 5.91 | 6.11 | 6.10 |
-| idle ink-500 | 3.68 | 4.04 | 3.30 | 3.41 | 3.41 |
+| text ink | 18.88 | 17.33 | 16.00 | 16.72 | 16.62 |
+| muted ink-700 | 9.29 | 8.53 | 7.87 | 8.23 | 8.18 |
+| dim ink-600 | 6.19 | 5.68 | 5.25 | 5.48 | 5.45 |
+| border stone-500 | 3.83 | 3.51 | 3.24 | 3.39 | 3.37 |
+| ok green-700 | 6.48 | 5.94 | 5.49 | 5.73 | 5.70 |
+| warning amber-700 | 6.65 | 6.10 | 5.63 | 5.89 | 5.85 |
+| danger red-700 | 6.54 | 6.00 | 5.54 | 5.79 | 5.75 |
+
+Paper on ink (primary button) 18.88; paper on red-700 (danger button) 6.54.
 
 **Dark**
 
-| Text | bg | surface | raised | accent-soft | danger-soft |
+| | night-950 | night-900 | night-800 | accent-soft | danger-soft |
 |---|---|---|---|---|---|
-| text sand-100 | 16.04 | 14.67 | 13.29 | 11.54 | 11.56 |
-| muted sand-400 | 9.83 | 8.99 | 8.14 | 7.07 | 7.09 |
-| dim sand-500 | 6.32 | 5.78 | 5.24 | 4.55 | 4.56 |
-| accent-text terra-300 | 9.00 | 8.23 | 7.46 | 6.48 | 6.49 |
-| terra-400 fill | 6.29 | 5.75 | 5.21 | 4.53 | 4.53 |
-| indigo-300 | 9.31 | 8.51 | 7.72 | 6.70 | 6.71 |
-| ok acacia-300 | 10.59 | 9.69 | 8.78 | 7.63 | 7.64 |
-| warning ochre-300 | 10.19 | 9.32 | 8.45 | 7.34 | 7.35 |
-| danger crimson-300 | 7.80 | 7.13 | 6.46 | 5.61 | 5.62 |
-| idle sand-600 | 4.60 | 4.21 | 3.82 | 3.31 | 3.32 |
+| text fog-50 | 17.67 | 16.45 | 14.99 | 13.40 | 13.52 |
+| muted fog-300 | 11.14 | 10.38 | 9.45 | 8.45 | 8.53 |
+| dim fog-400 | 7.25 | 6.75 | 6.15 | 5.50 | 5.55 |
+| border fog-500 | 4.28 | 3.98 | 3.63 | 3.25 | 3.27 |
+| ok green-300 | 10.90 | 10.15 | 9.25 | 8.27 | 8.34 |
+| warning amber-300 | 11.72 | 10.91 | 9.94 | 8.89 | 8.96 |
+| danger red-300 | 8.51 | 7.93 | 7.22 | 6.46 | 6.51 |
 
-Idle is for glyphs and borders only (3:1), not body text.
+Night on fog-50 (primary button) 17.67; night on red-300 (danger button) 8.51.
 
-**Separation.** Terracotta vs crimson: 29° of hue in light, 27° in dark. Terracotta vs ochre:
-25° / 24°. Close, so danger and warning always carry their glyph and words.
+Strong borders (stone-500, fog-500) are for lines and idle glyphs, not text.

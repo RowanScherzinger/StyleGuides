@@ -1,7 +1,7 @@
 # 0007. Flat opaque surfaces
 
 Date: 2026-12-03
-Status: proposed
+Status: superseded by 0009
 
 ## Decision
 Cards are opaque with a hairline border, medium radius (14px) and a soft shadow. No glass,

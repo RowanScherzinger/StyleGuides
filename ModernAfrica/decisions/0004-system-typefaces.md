@@ -1,7 +1,7 @@
 # 0004. System typefaces, no webfonts
 
 Date: 2026-12-03
-Status: proposed
+Status: superseded by 0009
 
 ## Decision
 Display: a geometric-leaning system stack led by Avenir Next, then Segoe UI Variable Display.

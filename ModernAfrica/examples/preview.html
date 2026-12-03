@@ -5,71 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>ModernAfrica preview</title>
-<link rel="stylesheet" href="../tokens/tokens.css">
-<link rel="stylesheet" href="../css/modernafrica.css">
 <script>
   // Follow the system unless the page was switched by hand.
   const saved = localStorage.getItem("ma-theme");
   const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   if (dark) document.documentElement.dataset.theme = "dark";
 </script>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/modernafrica.css">
 <style>
-  header.hero { padding: var(--space-7) 0 var(--space-6); }
-  header.hero p { max-width: var(--reading-max); margin: var(--space-3) 0 0; }
-  section { padding: var(--space-6) 0; }
-  section > h2 { margin-bottom: var(--space-4); }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-4); }
+  header.hero { padding: var(--space-8) 0 var(--space-7); }
+  header.hero h1 { font-size: var(--text-3xl); margin-top: var(--space-3); }
+  header.hero p { max-width: var(--reading-max); margin: var(--space-5) 0 0; }
+  section { padding: var(--space-7) 0; border-top: var(--border-width) solid var(--color-border); }
+  section > h2 { margin-bottom: var(--space-5); }
   .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-  .swatch { border-radius: var(--radius-md); border: var(--border-width) solid var(--color-border); overflow: hidden; background: var(--color-surface); }
+  .swatch { border: var(--border-width) solid var(--color-border); }
   .swatch > div { height: 64px; }
   .swatch > p { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
-  .bands { display: grid; gap: var(--space-4); }
+  .bands { display: grid; gap: var(--space-5); }
   .bands figure { margin: 0; }
-  .bands figcaption { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); }
-  .motifs { font-size: 2rem; color: var(--color-accent-text); gap: var(--space-5); }
-  .toggle { position: fixed; top: var(--space-4); right: var(--space-4); z-index: var(--z-sticky); }
-  .type-scale > * { margin: 0 0 var(--space-2); }
+  .bands figcaption { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
+  .motifs { font-size: 2rem; gap: var(--space-5); }
+  .type-scale > * { margin: 0 0 var(--space-3); }
+  .cat { display: inline-block; width: 12px; height: 12px; }
+  .cat-1 { background: var(--color-text); }
+  .cat-2 { border: 1.5px solid var(--color-text); }
+  .cat-3 { background: repeating-linear-gradient(45deg, var(--color-text) 0 2px, transparent 2px 5px); }
+  .cat-4 { background: var(--color-border-strong); }
 </style>
 </head>
 <body>
-<button class="btn btn--ghost toggle" id="toggle" type="button">Night</button>
-
 <span class="band band--triangles"></span>
 
 <main class="wrap">
+  <div class="top">
+    <span class="label">ModernAfrica</span>
+    <button class="btn btn--ghost" id="toggle" type="button">Night</button>
+  </div>
+
   <header class="hero rise">
     <span class="eyebrow">Style guide</span>
-    <h1 class="display" style="font-size: var(--text-3xl)">ModernAfrica</h1>
-    <p class="muted">Modern and clean, with its roots in southern Africa: terracotta, ochre and
-      indigo on sun-warmed sand, charcoal ink, and bold geometric bands used sparingly.</p>
+    <h1>Black, white and quiet</h1>
+    <p class="muted">Ink on white paper, a classic serif for headings, small tracked capitals for
+      labels, hairlines instead of boxes, and one thin geometric band at the edge of the page.</p>
   </header>
-
-  <div class="divider"><i></i></div>
 
   <section>
     <h2>Colour</h2>
     <div class="grid">
       <div class="swatch"><div style="background: var(--color-bg)"></div><p>Field <code>--color-bg</code></p></div>
-      <div class="swatch"><div style="background: var(--color-surface)"></div><p>Surface <code>--color-surface</code></p></div>
+      <div class="swatch"><div style="background: var(--color-bg-alt)"></div><p>Alternate <code>--color-bg-alt</code></p></div>
+      <div class="swatch"><div style="background: var(--color-border)"></div><p>Hairline <code>--color-border</code></p></div>
+      <div class="swatch"><div style="background: var(--color-text-dim)"></div><p>Dim <code>--color-text-dim</code></p></div>
       <div class="swatch"><div style="background: var(--color-text)"></div><p>Ink <code>--color-text</code></p></div>
-      <div class="swatch"><div style="background: var(--color-accent)"></div><p>Terracotta <code>--color-accent</code></p></div>
-      <div class="swatch"><div style="background: var(--color-secondary)"></div><p>Indigo <code>--color-secondary</code></p></div>
-      <div class="swatch"><div style="background: var(--color-pattern-2)"></div><p>Ochre <code>--color-pattern-2</code></p></div>
-      <div class="swatch"><div style="background: var(--color-pattern-4)"></div><p>Acacia <code>--color-pattern-4</code></p></div>
     </div>
   </section>
 
   <section>
     <h2>Type</h2>
     <div class="type-scale">
-      <p class="display" style="font-size: var(--text-3xl)">Welcome home</p>
+      <p class="display" style="font-size: var(--text-3xl)">Welcome to Nyathi</p>
       <h1>Heading one</h1>
       <h2>Heading two</h2>
       <h3>Heading three</h3>
-      <p>Body text sits in the system sans at 16px with generous line height, so long notes stay easy to read on a phone in bright sun.</p>
+      <p>Body text sits in the system sans at 16px with generous line height, so notes stay easy to read on a phone.</p>
       <p class="muted">Muted text for secondary lines.</p>
       <p class="eyebrow">Eyebrow label</p>
-      <p class="num" style="font-size: var(--text-2xl); font-weight: var(--weight-bold)">12 Dec – 3 Jan</p>
+      <p class="display num" style="font-size: var(--text-2xl)">18 Dec – 2 Jan</p>
     </div>
   </section>
 
@@ -77,24 +82,24 @@
     <h2>Pattern bands</h2>
     <div class="bands">
       <figure><span class="band band--triangles"></span><figcaption><code>.band--triangles</code>: the default, top of a page</figcaption></figure>
-      <figure><span class="band band--blocks"></span><figcaption><code>.band--blocks</code>: flat panels between ink rules</figcaption></figure>
-      <figure><span class="band band--lattice"></span><figcaption><code>.band--lattice</code>: crossing diagonals</figcaption></figure>
-      <figure><span class="band band--chevrons band--sm"></span><figcaption><code>.band--chevrons.band--sm</code>: a thin zigzag for footers</figcaption></figure>
-      <figure><span class="band band--triangles band--lg"></span><figcaption><code>.band--lg</code>: hero only</figcaption></figure>
+      <figure><span class="band band--blocks"></span><figcaption><code>.band--blocks</code></figcaption></figure>
+      <figure><span class="band band--lattice"></span><figcaption><code>.band--lattice</code></figcaption></figure>
+      <figure><span class="band band--chevrons band--sm"></span><figcaption><code>.band--chevrons.band--sm</code>: footers</figcaption></figure>
+      <figure><span class="band band--triangles band--lg band--ruled"></span><figcaption><code>.band--lg.band--ruled</code>: hero only</figcaption></figure>
     </div>
   </section>
 
   <section>
-    <h2>Tiles</h2>
+    <h2>Tiles and cards</h2>
     <div class="grid">
       <a class="tile" href="#">
-        <span class="motif motif--cube" style="font-size: 2rem; color: var(--color-accent-text)"></span>
+        <span class="motif motif--cube" style="font-size: 1.75rem"></span>
         <h3>Visualizer</h3>
         <p class="muted" style="margin:0">Walk the stand in 3D.</p>
         <span class="tile-go">Open</span>
       </a>
-      <a class="tile tile--secondary" href="#">
-        <span class="motif motif--calendar" style="font-size: 2rem; color: var(--color-secondary-text)"></span>
+      <a class="tile" href="#">
+        <span class="motif motif--calendar" style="font-size: 1.75rem"></span>
         <h3>Calendar</h3>
         <p class="muted" style="margin:0">Who is going, and when.</p>
         <span class="tile-go">Open</span>
@@ -102,7 +107,7 @@
       <div class="card">
         <span class="eyebrow">Card</span>
         <h3 style="margin: var(--space-2) 0">A plain card</h3>
-        <p class="muted" style="margin:0">Opaque surface, hairline border, soft shadow.</p>
+        <p class="muted" style="margin:0">White surface, hairline border, no shadow.</p>
       </div>
     </div>
   </section>
@@ -110,30 +115,35 @@
   <section>
     <h2>Controls</h2>
     <div class="row">
-      <button class="btn btn--primary" type="button">Primary</button>
-      <button class="btn btn--secondary" type="button">Secondary</button>
-      <button class="btn btn--ghost" type="button">Ghost</button>
+      <button class="btn btn--primary" type="button">Add event</button>
+      <button class="btn btn--ghost" type="button">Today</button>
+      <button class="btn btn--quiet" type="button">Cancel</button>
       <button class="btn btn--danger" type="button">Delete</button>
       <button class="btn btn--ghost btn--icon" type="button" aria-label="Previous">&#8249;</button>
     </div>
     <div class="row" style="margin-top: var(--space-4)">
       <span class="chip">Neutral</span>
-      <span class="chip chip--accent">Trip</span>
-      <span class="chip chip--secondary">Build</span>
+      <span class="chip chip--solid">Selected</span>
     </div>
-    <div style="margin-top: var(--space-4); max-width: 22rem">
-      <input class="input" placeholder="Input">
+    <div class="grid" style="margin-top: var(--space-5); max-width: 36rem">
+      <label class="field"><span class="label">Title</span><input class="input" placeholder="Family weekend"></label>
+      <label class="field"><span class="label">Start</span><input class="input" type="date"></label>
     </div>
   </section>
 
   <section>
-    <h2>Status</h2>
+    <h2>Categories and status</h2>
     <div class="row" style="gap: var(--space-5)">
-      <span class="status"><span class="glyph glyph--ok"></span>Confirmed</span>
+      <span class="status"><i class="cat cat-1"></i>Trip</span>
+      <span class="status"><i class="cat cat-2"></i>Building</span>
+      <span class="status"><i class="cat cat-3"></i>Estate</span>
+      <span class="status"><i class="cat cat-4"></i>Other</span>
+    </div>
+    <div class="row" style="gap: var(--space-5); margin-top: var(--space-4)">
+      <span class="status"><span class="glyph glyph--ok"></span>Saved</span>
       <span class="status"><span class="glyph glyph--warning"></span>Check dates</span>
-      <span class="status"><span class="glyph glyph--danger"></span>Cancelled</span>
+      <span class="status"><span class="glyph glyph--danger"></span>Couldn't save</span>
       <span class="status"><span class="glyph glyph--info"></span>Note</span>
-      <span class="status"><span class="glyph glyph--idle"></span>Idle</span>
     </div>
   </section>
 
@@ -147,6 +157,7 @@
       <span class="motif motif--calendar" title="calendar"></span>
       <span class="motif motif--cube" title="cube"></span>
     </div>
+    <div class="divider" style="margin-top: var(--space-6)"><i></i></div>
   </section>
 </main>
 

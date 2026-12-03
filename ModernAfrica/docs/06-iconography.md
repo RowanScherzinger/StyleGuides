@@ -1,34 +1,31 @@
 # Patterns, motifs and glyphs
 
-Three kinds of mark, never swapped: bands and motifs decorate, glyphs mean something.
+Bands and motifs decorate; glyphs mean something. Never swap them.
 
-## Pattern bands *(Proposed, decisions/0006)*
+## Pattern bands *(Proposed, decisions/0009)*
 
-A strip of flat geometry between two 2px ink rules. CSS gradients from `--color-pattern-*`.
+A thin strip of solid ink geometry on the ground colour. CSS gradients from `--color-pattern-*`.
 
 | Class | Look | Use |
 |---|---|---|
-| `.band--triangles` | Upward triangles, terracotta and ochre | Default: the top edge of a page |
-| `.band--blocks` | Flat panels of terracotta, sand, ochre and indigo split by ink | Hero or section top |
-| `.band--lattice` | Crossing terracotta and indigo diagonals | Sparingly: small strips |
-| `.band--chevrons` | A terracotta zigzag | Footers, with `.band--sm` |
+| `.band--triangles` | A row of ink triangles | Default: the top edge of a page |
+| `.band--blocks` | Ink and grey panels with gaps | Section top |
+| `.band--lattice` | Crossing diagonals | Small strips |
+| `.band--chevrons` | A zigzag | Footers, with `.band--sm` |
 
-Sizes: `.band--sm` (12px), default (24px), `.band--lg` (40px, hero only).
+Sizes: `.band--sm` (8px), default (14px), `.band--lg` (24px, hero only). `.band--ruled` adds a
+hairline above and below.
 
-Rules:
-- One or two bands per screen, at edges. Full width, outside the content column.
-- Never behind text, never inside a card body, never animated.
-- Pattern colours stay the same in dark mode: a band is a painted object, not a surface.
-
-`.field-dots` is a faint dot grid for large empty areas (an empty state, a hero backdrop).
+- One band per screen, plus at most a thin footer band. Full width, at an edge.
+- Never behind text or inside a card. Never animated.
+- Bands invert with the variant (ink on white by day, white on ink at night).
 
 ## Motifs (decoration) *(Proposed)*
 
 Filled SVG masks on a 24px grid, coloured by `currentColor`: `.motif .motif--sun`, `--acacia`,
-`--ridge`, `--diamond`, `--calendar`, `--cube`. One motif per card, in the accent or secondary text colour.
+`--ridge`, `--diamond`, `--calendar`, `--cube`. In ink, one per card.
 
 ## Status glyphs
 
-`.glyph--ok` (ticked circle), `--warning` (triangle), `--danger` (crossed octagon),
-`--info` (circled i), `--idle` (dot). Each sets its own status colour. Always beside words.
-Never used as decoration.
+`.glyph--ok`, `--warning`, `--danger`, `--info`, `--idle`. These are the only coloured marks in
+the guide. Always beside words.

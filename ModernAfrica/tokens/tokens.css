@@ -3,8 +3,8 @@
  *
  * Copy this file into an app and use var(--token) everywhere.
  * Rules for each group live in docs/; reasons live in decisions/.
- * Light by default: sun on sandstone and plaster (decisions/0003).
- * Dark variant: set data-theme="dark" on <html> for night in the bush (block at the end).
+ * Black and white (decisions/0008): ink on paper by default,
+ * paper on ink in the dark variant (set data-theme="dark" on <html>, block at the end).
  *
  * Layers:
  *   1. Palette   (--palette-*)  raw colours, never used directly in components
@@ -13,106 +13,90 @@
  */
 
 :root {
-  color-scheme: light;
+  /* "light dark" (not just "light") so browsers with a forced dark mode leave the page alone. */
+  color-scheme: light dark;
 
   /* ---------- 1. Palette (docs/01-color.md) ---------- */
 
-  /* Sand: plaster and paper, the daylight field */
-  --palette-sand-50:  #fbf8f2;
-  --palette-sand-100: #f4ede1;  /* light field, dark-variant body text */
-  --palette-sand-200: #ebe1cf;
-  --palette-sand-300: #dccdb3;
-  --palette-sand-400: #c9baa6;  /* dark-variant muted text */
-  --palette-sand-500: #a39482;
-  --palette-sand-600: #8a7c6c;
+  /* Paper: the light field and its quiet greys */
+  --palette-paper:     #ffffff;
+  --palette-stone-50:  #f6f5f3;  /* alternate section, sunken */
+  --palette-stone-100: #eeece8;
+  --palette-stone-200: #e2e0dc;  /* hairlines */
+  --palette-stone-400: #a6a39e;
+  --palette-stone-500: #85827d;  /* strong borders, idle */
 
-  /* Ink: charcoal with a little umber in it */
-  --palette-ink-900: #221c18;  /* light body text */
-  --palette-ink-800: #342b25;
-  --palette-ink-700: #4d423a;
-  --palette-ink-600: #665a4f;
-  --palette-ink-500: #867869;
+  /* Ink: near-black and its greys */
+  --palette-ink:     #111111;   /* light text and fills */
+  --palette-ink-800: #2b2b2b;
+  --palette-ink-700: #474747;   /* light muted text */
+  --palette-ink-600: #616161;   /* light dim text */
 
   /* Night: the dark field */
-  --palette-night-950: #15120f;
-  --palette-night-900: #201b17;
-  --palette-night-800: #2a231e;
-  --palette-night-700: #3a3029;
+  --palette-night-950: #0d0d0d;
+  --palette-night-900: #161616;
+  --palette-night-800: #1f1f1f;
+  --palette-night-700: #2e2e2e;
+  --palette-fog-300:   #c4c4c4;  /* dark muted text */
+  --palette-fog-400:   #9e9e9e;  /* dark dim text */
+  --palette-fog-500:   #767676;
+  --palette-fog-50:    #f4f4f4;  /* dark text */
 
-  /* Terracotta: the identity. Fired clay, red sandstone. */
-  --palette-terra-700: #8a3920;
-  --palette-terra-600: #a4472b;  /* light fills */
-  --palette-terra-400: #e07a52;  /* dark fills */
-  --palette-terra-300: #eea283;
-  --palette-terra-100: #f6dfd3;
-
-  /* Indigo: the cool counterweight, secondary */
-  --palette-indigo-900: #1c2747;
-  --palette-indigo-700: #2f4377;
-  --palette-indigo-300: #a7b6e6;
-  --palette-indigo-100: #dfe5f6;
-
-  /* Ochre: earth pigment. Pattern colour and warning. */
-  --palette-ochre-ink: #7a5208;
-  --palette-ochre-400: #d9a23a;
-  --palette-ochre-300: #e7b955;
-
-  /* Acacia: bush green. OK status and pattern colour. */
-  --palette-acacia-ink: #3d6633;
-  --palette-acacia-300: #a5cf8f;
-
-  /* Crimson: danger only. Kept bluer than terracotta. */
-  --palette-crimson-700: #a3173a;
-  --palette-crimson-300: #ff8095;
+  /* Status only. Never decoration. */
+  --palette-red-700:   #b3261e;
+  --palette-red-300:   #ff8a80;
+  --palette-green-700: #2e6a3c;
+  --palette-green-300: #8fd19e;
+  --palette-amber-700: #7a5600;
+  --palette-amber-300: #f0c35a;
 
   /* ---------- 2. Semantic colour (docs/01-color.md) ---------- */
 
-  --color-bg:          var(--palette-sand-100);
-  --color-surface:     var(--palette-sand-50);
-  --color-sunken:      var(--palette-sand-200);
-  --color-border:      var(--palette-sand-300);
-  --color-border-strong: var(--palette-ink-500);
-  --color-rule:        var(--palette-ink-900);  /* the bold outline in patterns and dividers */
+  --color-bg:            var(--palette-paper);
+  --color-bg-alt:        var(--palette-stone-50);   /* a full-width section that needs separating */
+  --color-surface:       var(--palette-paper);
+  --color-sunken:        var(--palette-stone-50);
+  --color-hover:         var(--palette-stone-100);
+  --color-border:        var(--palette-stone-200);
+  --color-border-strong: var(--palette-stone-500);
+  --color-rule:          var(--palette-ink);        /* bold lines: band rules, dividers, table heads */
 
-  --color-text:        var(--palette-ink-900);
-  --color-text-muted:  var(--palette-ink-700);
-  --color-text-dim:    var(--palette-ink-600);
+  --color-text:       var(--palette-ink);
+  --color-text-muted: var(--palette-ink-700);
+  --color-text-dim:   var(--palette-ink-600);
 
-  --color-accent:        var(--palette-terra-600);
-  --color-accent-hover:  var(--palette-terra-700);
-  --color-accent-text:   var(--palette-terra-700);
-  --color-accent-soft:   rgba(164, 71, 43, 0.12);
-  --color-on-accent:     var(--palette-sand-50);
+  /* The accent is the ink itself: black buttons, black selection, black focus. */
+  --color-accent:       var(--palette-ink);
+  --color-accent-hover: var(--palette-ink-800);
+  --color-accent-text:  var(--palette-ink);
+  --color-accent-soft:  rgba(17, 17, 17, 0.06);
+  --color-on-accent:    var(--palette-paper);
 
-  --color-secondary:      var(--palette-indigo-700);
-  --color-secondary-text: var(--palette-indigo-700);
-  --color-secondary-soft: rgba(47, 67, 119, 0.10);
-  --color-on-secondary:   var(--palette-sand-50);
+  --color-highlight:  var(--palette-ink);
+  --color-focus-ring: var(--palette-ink);
+  --color-selection:  rgba(17, 17, 17, 0.14);
 
-  --color-highlight:   var(--palette-ink-900);  /* big numbers */
-  --color-focus-ring:  var(--palette-indigo-700);
-  --color-selection:   var(--palette-terra-100);
+  /* Pattern colours: bands only (docs/06-iconography.md) */
+  --color-pattern-ink:    var(--palette-ink);
+  --color-pattern-ground: var(--palette-paper);
+  --color-pattern-mid:    var(--palette-stone-400);
 
-  /* Pattern colours: decoration only (docs/06-iconography.md). Same in both variants. */
-  --color-pattern-ink:    var(--palette-ink-900);
-  --color-pattern-ground: var(--palette-sand-50);
-  --color-pattern-1:      var(--palette-terra-600);
-  --color-pattern-2:      var(--palette-ochre-400);
-  --color-pattern-3:      var(--palette-indigo-700);
-  --color-pattern-4:      #5f8a4f;  /* acacia, mid tone, pattern only */
+  /* Status: always with a glyph and words */
+  --color-status-ok:      var(--palette-green-700);
+  --color-status-warning: var(--palette-amber-700);
+  --color-status-danger:  var(--palette-red-700);
+  --color-status-info:    var(--palette-ink);
+  --color-status-idle:    var(--palette-stone-500);
+  --color-danger-soft:    rgba(179, 38, 30, 0.08);
+  --color-on-danger:      var(--palette-paper);
 
-  /* Status: always with a glyph and words (docs/08-accessibility.md) */
-  --color-status-ok:      var(--palette-acacia-ink);
-  --color-status-warning: var(--palette-ochre-ink);
-  --color-status-danger:  var(--palette-crimson-700);
-  --color-status-info:    var(--palette-indigo-700);
-  --color-status-idle:    var(--palette-ink-500);
-  --color-danger-soft:    rgba(163, 23, 58, 0.10);
-  --color-on-danger:      var(--palette-sand-50);
+  /* Overlay behind dialogs */
+  --color-scrim: rgba(17, 17, 17, 0.45);
 
   /* ---------- 3. Type (docs/02-typography.md) ---------- */
 
-  --font-display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* A high-contrast serif for display, a clean sans for everything else. System fonts only. */
+  --font-display: "Bodoni 72", Didot, "Bodoni MT", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-body:    system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono:    ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
 
@@ -120,19 +104,19 @@
   --text-sm:   0.875rem;  /* 14 */
   --text-md:   1rem;      /* 16, body */
   --text-lg:   1.25rem;   /* 20 */
-  --text-xl:   1.625rem;  /* 26 */
-  --text-2xl:  2.25rem;   /* 36 */
-  --text-3xl:  clamp(2.5rem, 6vw, 4rem);  /* hero */
+  --text-xl:   1.75rem;   /* 28 */
+  --text-2xl:  2.5rem;    /* 40 */
+  --text-3xl:  clamp(2.75rem, 7vw, 5rem);  /* hero */
 
   --weight-regular: 400;
   --weight-medium:  500;
-  --weight-bold:    700;
+  --weight-bold:    600;
 
-  --leading-tight: 1.1;
+  --leading-tight: 1.08;
   --leading-snug:  1.3;
-  --leading-body:  1.55;
-  --tracking-eyebrow: 0.14em;
-  --tracking-display: -0.01em;
+  --leading-body:  1.6;
+  --tracking-label:   0.18em;  /* uppercase labels, eyebrows, buttons */
+  --tracking-display: 0;
 
   /* ---------- 4. Space: 4px base (docs/03-spacing-layout.md) ---------- */
 
@@ -143,34 +127,35 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4rem;
+  --space-8: 5rem;
 
   --content-max: 72rem;
-  --reading-max: 40rem;
+  --reading-max: 38rem;
 
   /* ---------- 5. Shape (docs/04-components.md) ---------- */
 
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   14px;
+  --radius-sm:   0;
+  --radius-md:   2px;
+  --radius-lg:   2px;
   --radius-pill: 999px;
   --border-width: 1px;
-  --rule-width:   2px;   /* the bold ink line */
+  --rule-width:   1px;
 
-  --shadow-sm: 0 1px 2px rgba(34, 28, 24, 0.08);
-  --shadow-md: 0 6px 20px -8px rgba(34, 28, 24, 0.22);
-  --shadow-lg: 0 18px 40px -16px rgba(34, 28, 24, 0.30);
+  /* Flat by default. Shadows only on things that float: dialogs, menus. */
+  --shadow-sm: none;
+  --shadow-md: 0 1px 0 rgba(17, 17, 17, 0.06);
+  --shadow-lg: 0 24px 60px -20px rgba(17, 17, 17, 0.35);
 
   /* Pattern band heights (css/modernafrica.css .band) */
-  --band-sm: 12px;
-  --band-md: 24px;
-  --band-lg: 40px;
+  --band-sm: 8px;
+  --band-md: 14px;
+  --band-lg: 24px;
 
   /* ---------- 6. Motion (docs/05-motion.md) ---------- */
 
   --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 360ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
   --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
 
@@ -182,46 +167,48 @@
   --z-toast:   120;
 }
 
-/* ---------- Dark variant: night in the bush (decisions/0003) ---------- */
+/* ---------- Dark variant: paper on ink (decisions/0003) ---------- */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:          var(--palette-night-950);
-  --color-surface:     var(--palette-night-900);
-  --color-sunken:      #100d0b;
-  --color-border:      var(--palette-night-700);
-  --color-border-strong: var(--palette-sand-600);
-  --color-rule:        var(--palette-sand-100);
+  --color-bg:            var(--palette-night-950);
+  --color-bg-alt:        var(--palette-night-900);
+  --color-surface:       var(--palette-night-900);
+  --color-sunken:        var(--palette-night-950);
+  --color-hover:         var(--palette-night-800);
+  --color-border:        var(--palette-night-700);
+  --color-border-strong: var(--palette-fog-500);
+  --color-rule:          var(--palette-fog-50);
 
-  --color-text:        var(--palette-sand-100);
-  --color-text-muted:  var(--palette-sand-400);
-  --color-text-dim:    var(--palette-sand-500);
+  --color-text:       var(--palette-fog-50);
+  --color-text-muted: var(--palette-fog-300);
+  --color-text-dim:   var(--palette-fog-400);
 
-  --color-accent:        var(--palette-terra-400);
-  --color-accent-hover:  var(--palette-terra-300);
-  --color-accent-text:   var(--palette-terra-300);
-  --color-accent-soft:   rgba(224, 122, 82, 0.16);
-  --color-on-accent:     var(--palette-night-950);
+  --color-accent:       var(--palette-fog-50);
+  --color-accent-hover: #ffffff;
+  --color-accent-text:  var(--palette-fog-50);
+  --color-accent-soft:  rgba(244, 244, 244, 0.08);
+  --color-on-accent:    var(--palette-night-950);
 
-  --color-secondary:      var(--palette-indigo-300);
-  --color-secondary-text: var(--palette-indigo-300);
-  --color-secondary-soft: rgba(167, 182, 230, 0.12);
-  --color-on-secondary:   var(--palette-night-950);
+  --color-highlight:  var(--palette-fog-50);
+  --color-focus-ring: var(--palette-fog-50);
+  --color-selection:  rgba(244, 244, 244, 0.22);
 
-  --color-highlight:   var(--palette-sand-100);
-  --color-focus-ring:  var(--palette-indigo-300);
-  --color-selection:   rgba(224, 122, 82, 0.30);
+  --color-pattern-ink:    var(--palette-fog-50);
+  --color-pattern-ground: var(--palette-night-950);
+  --color-pattern-mid:    var(--palette-fog-500);
 
-  --color-status-ok:      var(--palette-acacia-300);
-  --color-status-warning: var(--palette-ochre-300);
-  --color-status-danger:  var(--palette-crimson-300);
-  --color-status-info:    var(--palette-indigo-300);
-  --color-status-idle:    var(--palette-sand-600);
-  --color-danger-soft:    rgba(255, 128, 149, 0.14);
+  --color-status-ok:      var(--palette-green-300);
+  --color-status-warning: var(--palette-amber-300);
+  --color-status-danger:  var(--palette-red-300);
+  --color-status-info:    var(--palette-fog-50);
+  --color-status-idle:    var(--palette-fog-500);
+  --color-danger-soft:    rgba(255, 138, 128, 0.12);
   --color-on-danger:      var(--palette-night-950);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  --color-scrim: rgba(0, 0, 0, 0.6);
+
+  --shadow-md: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
 }

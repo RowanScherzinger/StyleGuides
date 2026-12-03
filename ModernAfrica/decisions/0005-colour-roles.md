@@ -1,7 +1,7 @@
 # 0005. Colour roles: terracotta, indigo, ochre, acacia
 
 Date: 2026-12-03
-Status: proposed
+Status: superseded by 0008
 
 ## Decision
 - Sand is the field, charcoal-umber ink is the text.

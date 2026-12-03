@@ -2,8 +2,8 @@
 
 ## Variants *(Proposed, decisions/0003)*
 
-- **Light** (`:root`, default): sand field, ink text, terracotta-600.
-- **Dark** (`:root[data-theme="dark"]`): night field, sand text, terracotta-400. Pattern colours do not change.
+- **Light** (`:root`, default): ink on white paper.
+- **Dark** (`:root[data-theme="dark"]`): fog-white on near-black. Bands invert.
 
 ## Switching
 
@@ -18,8 +18,13 @@ there is no flash:
 </script>
 ```
 
-Also declare `<meta name="color-scheme" content="light dark">`. Without it, browsers with a
-forced dark mode (Chrome's auto-dark) darken the light variant themselves.
-
 A toggle writes `"light"` or `"dark"` to `localStorage["ma-theme"]`. Apps on the same origin
 share the choice through that key.
+
+## Forced dark mode
+
+The light variant declares `color-scheme: light dark` on the root (and pages add
+`<meta name="color-scheme" content="light dark">`). A page that says it is light-only gets
+darkened by browsers with a forced dark mode, such as Chrome's auto-dark, and the light
+variant turns muddy. Form controls set their own `color-scheme` so native pickers still match
+the variant.

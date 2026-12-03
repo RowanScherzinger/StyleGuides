@@ -1,9 +1,9 @@
 # ModernAfrica Style Guide
 
-Modern and clean, with its roots in southern Africa. Terracotta, ochre and indigo on
-sun-warmed sand, with charcoal ink. Flat opaque surfaces, generous space, and bold
-geometric bands (triangles, painted blocks, lattices, chevrons) used sparingly, the way a
-painted border frames a plain wall. Light by default, with a dark variant for night in the bush.
+Modern, clean and African, in black and white. Ink on white paper, a classic serif for
+headings, small tracked capitals for labels, hairlines instead of boxes, and one thin band of
+geometric pattern (triangles, blocks, lattice, chevrons) at the edge of a page, the way a
+painted border frames a plain wall. Light by default, with an inverted dark variant.
 
 Open `examples/preview.html` in a browser to see it. The button at the top right switches day and night.
 
