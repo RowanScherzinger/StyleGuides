@@ -23,7 +23,8 @@ hairline above and below.
 ## Motifs (decoration) *(Proposed)*
 
 Filled SVG masks on a 24px grid, coloured by `currentColor`: `.motif .motif--sun`, `--acacia`,
-`--ridge`, `--diamond`, `--calendar`, `--cube`. In ink, one per card.
+`--ridge`, `--diamond`, `--calendar`, `--cube`, `--photo` (a framed ridge under the sun, for
+photos and galleries). In ink, one per card.
 
 ## Status glyphs
 
