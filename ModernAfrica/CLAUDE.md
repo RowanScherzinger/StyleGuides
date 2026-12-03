@@ -34,6 +34,8 @@ It is independent of the other guides in this repo: don't copy rules across from
 4. If the guide is silent, ask the user, then record the answer here.
 5. Black and white only (decisions/0008, the user's). The only colour is in status glyphs.
    Categories are told apart by fill (solid, outline, hatched, grey), never by colour.
+   Exception: lines and markers drawn on a map or satellite image keep their colours
+   (decisions/0010, the user's; docs/10-data-viz.md, "Maps").
 6. One pattern band per screen at an edge, plus at most a thin footer band.
    Never a pattern behind text.
 7. Headings in the serif at regular weight; labels and buttons in small tracked capitals.
@@ -41,5 +43,5 @@ It is independent of the other guides in this repo: don't copy rules across from
 9. Keep it respectful: geometric and abstract. No masks, shields, tribal lettering fonts,
    animal-print textures or safari clichés.
 
-Decisions 0002, 0003, 0008 and 0009 are the user's own. Everything else is proposed until the user confirms it, so
+Decisions 0002, 0003, 0008, 0009 and 0010 are the user's own. Everything else is proposed until the user confirms it, so
 follow it, but raise anything that seems wrong.

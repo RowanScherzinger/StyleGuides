@@ -22,6 +22,7 @@ Status:
 | 0007 | Flat opaque surfaces | superseded by 0009 |
 | 0008 | Black and white | accepted |
 | 0009 | Serif display, square shapes, thin monochrome bands | accepted |
+| 0010 | Map overlays keep their colours | accepted |
 
 ## Template
 
