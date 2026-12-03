@@ -176,7 +176,7 @@ a:hover { color: var(--color-accent-hover); }
 }
 .tile--secondary .tile-go { --tile-text: var(--color-secondary-text); }
 .tile .tile-go::after {
-  content: " \2192";
+  content: "\00a0\2192";
   display: inline-block;
   transition: transform var(--duration-base) var(--ease-out);
 }
