@@ -1,7 +1,7 @@
 # 0009. Serif display, square shapes, thin monochrome bands
 
 Date: 2026-12-03
-Status: proposed
+Status: accepted (the user approved the design on 2026-12-03)
 
 ## Decision
 - **Type:** a high-contrast serif for headings (Bodoni or Didot where installed, then Palatino,

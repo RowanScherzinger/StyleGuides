@@ -15,13 +15,13 @@ Status:
 |---|---|---|
 | 0001 | CSS custom properties as tokens | proposed |
 | 0002 | ModernAfrica direction | accepted |
-| 0003 | Light default, dark variant | proposed |
+| 0003 | Light default, dark variant | accepted |
 | 0004 | System typefaces, no webfonts | superseded by 0009 |
 | 0005 | Colour roles: terracotta, indigo, ochre, acacia | superseded by 0008 |
 | 0006 | Geometric pattern bands | superseded by 0009 |
 | 0007 | Flat opaque surfaces | superseded by 0009 |
 | 0008 | Black and white | accepted |
-| 0009 | Serif display, square shapes, thin monochrome bands | proposed |
+| 0009 | Serif display, square shapes, thin monochrome bands | accepted |
 
 ## Template
 

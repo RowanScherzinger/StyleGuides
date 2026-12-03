@@ -41,5 +41,5 @@ It is independent of the other guides in this repo: don't copy rules across from
 9. Keep it respectful: geometric and abstract. No masks, shields, tribal lettering fonts,
    animal-print textures or safari clichés.
 
-Decisions 0002 and 0008 are the user's own. Everything else is proposed until the user confirms it, so
+Decisions 0002, 0003, 0008 and 0009 are the user's own. Everything else is proposed until the user confirms it, so
 follow it, but raise anything that seems wrong.

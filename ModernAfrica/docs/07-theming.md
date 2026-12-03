@@ -1,6 +1,6 @@
 # Theming
 
-## Variants *(Proposed, decisions/0003)*
+## Variants (decisions/0003)
 
 - **Light** (`:root`, default): ink on white paper.
 - **Dark** (`:root[data-theme="dark"]`): fog-white on near-black. Bands invert.

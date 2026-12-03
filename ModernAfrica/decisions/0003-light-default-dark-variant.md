@@ -1,7 +1,7 @@
 # 0003. Light default, dark variant
 
 Date: 2026-12-03
-Status: proposed
+Status: accepted (the user approved the design on 2026-12-03)
 
 ## Decision
 Light (sand and ink) is the default. A dark variant (`data-theme="dark"` on `<html>`) gives

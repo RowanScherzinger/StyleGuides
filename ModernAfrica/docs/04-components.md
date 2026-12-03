@@ -1,6 +1,6 @@
 # Components
 
-Classes in `css/modernafrica.css`. Square, flat and outlined (decisions/0009, proposed).
+Classes in `css/modernafrica.css`. Square, flat and outlined (decisions/0009).
 
 ## Shape
 

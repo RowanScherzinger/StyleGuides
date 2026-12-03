@@ -5,9 +5,9 @@ The overall feel. When a specific rule is missing, decide by these.
 ## Direction
 
 Modern, clean, African (decisions/0002), in black and white (decisions/0008). Ink on white
-paper by default; paper on ink at night (decisions/0003, proposed).
+paper by default; paper on ink at night (decisions/0003).
 
-## Feel *(Proposed)*
+## Feel
 
 | Quality | In practice |
 |---|---|
@@ -16,7 +16,7 @@ paper by default; paper on ink at night (decisions/0003, proposed).
 | **Quietly African** | One thin geometric band at an edge, and line motifs (acacia, ridge, sun). Abstract, never costume. |
 | **Calm** | Slow fades, nothing bouncing. Square corners. |
 
-## Do *(Proposed)*
+## Do
 
 - Let white space do the work. Give headings room above them.
 - Use the serif for headings and big numbers only; everything else is the sans.
@@ -24,7 +24,7 @@ paper by default; paper on ink at night (decisions/0003, proposed).
 - Primary action: solid ink button. Everything else: outline or quiet buttons.
 - Separate sections with a hairline, or with the alternate stone field (`--color-bg-alt`).
 
-## Don't *(Proposed)*
+## Don't
 
 - No brand colour. Colour only in small status glyphs.
 - No rounded "app" cards, drop shadows or gradients on surfaces.

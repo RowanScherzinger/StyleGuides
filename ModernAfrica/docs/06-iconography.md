@@ -2,7 +2,7 @@
 
 Bands and motifs decorate; glyphs mean something. Never swap them.
 
-## Pattern bands *(Proposed, decisions/0009)*
+## Pattern bands (decisions/0009)
 
 A thin strip of solid ink geometry on the ground colour. CSS gradients from `--color-pattern-*`.
 

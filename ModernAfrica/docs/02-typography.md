@@ -2,7 +2,7 @@
 
 Tokens: `--font-*`, `--text-*`, `--weight-*`, `--leading-*`, `--tracking-*`.
 
-## Typefaces *(Proposed, decisions/0009)*
+## Typefaces (decisions/0009)
 
 | Token | Stack | Use |
 |---|---|---|
@@ -17,7 +17,7 @@ on Apple, Palatino on Windows); both are classic high-contrast serifs.
 
 12 / 14 / 16 (body) / 20 / 28 / 40, plus a fluid hero `--text-3xl` (44 to 80px).
 
-## Rules *(Proposed)*
+## Rules
 
 - Headings in the serif at regular weight, tight leading. Never bold the serif.
 - Labels, eyebrows and buttons: 12px sans, medium weight, uppercase, tracked 0.18em
